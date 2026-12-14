@@ -10,16 +10,16 @@
   <WebUI>http://[IP]:[PORT:7080]/</WebUI>
   <Overview>K7 is a self-hosted media server for movies, series and music, with built-in discovery, requests and federation. Apps for the web, Android phone and TV, and Windows, plus OpenSubsonic support for third-party music apps.&#xD;
 &#xD;
-K7 needs a PostgreSQL database (for example the official postgres container). Create it first, then fill in the Database fields below.&#xD;
+K7 needs a PostgreSQL server: install one first (see Requires), then fill in the Database fields below. K7 creates its database by itself.&#xD;
 &#xD;
 On first start, open the WebUI to create the administrator. The setup token is the one you set in the Setup token field, or else the one printed in the container log (line K7_SETUP_TOKEN=...).</Overview>
   <Support>https://github.com/kaybi-gh/K7/issues</Support>
   <Project>https://github.com/kaybi-gh/K7</Project>
   <TemplateURL>https://raw.githubusercontent.com/kaybi-gh/unraid-templates/main/templates/k7.xml</TemplateURL>
-  <ReadMe>https://github.com/kaybi-gh/K7/blob/main/docs/admin/install.md</ReadMe>
+  <ReadMe>https://github.com/kaybi-gh/unraid-templates#install</ReadMe>
   <Category>MediaServer:Video MediaServer:Music</Category>
   <ExtraSearchTerms>media server movies series tv music streaming jellyfin plex alternative subsonic</ExtraSearchTerms>
-  <Requires>A PostgreSQL database reachable from this container (for example the official postgres container from Apps).</Requires>
+  <Requires>A PostgreSQL server reachable from this container. Recommended: the official postgres image on a fixed major tag (postgres:18), with its appdata mapped to /var/lib/postgresql (not /var/lib/postgresql/data, which Postgres 18 refuses). Step-by-step guide: https://github.com/kaybi-gh/unraid-templates#install</Requires>
   <License>AGPL-3.0</License>
   <Screenshot>https://raw.githubusercontent.com/kaybi-gh/K7/main/screenshots/home-desktop.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/kaybi-gh/K7/main/screenshots/movie-detail-desktop.png</Screenshot>
@@ -31,11 +31,11 @@ On first start, open the WebUI to create the administrator. The setup token is t
   <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/k7" Mode="rw" Description="Server state: config keys, metadata artwork, logs and transcoding cache." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/k7</Config>
   <Config Name="Media" Target="/media" Default="/mnt/user/media" Mode="ro" Description="Your media share, mounted read-only. Point libraries at folders under /media in the K7 admin." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
 
-  <Config Name="Database host" Target="Database__Server" Default="" Description="IP or hostname of your PostgreSQL server (for example your Unraid IP)." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Database host" Target="Database__Server" Default="" Description="Where K7 reaches PostgreSQL. On a custom Docker network shared with the Postgres container, use the Postgres container name (for example postgresql18). Otherwise, use your Unraid IP and the port published by the Postgres container." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Database port" Target="Database__Port" Default="5432" Description="PostgreSQL port." Type="Variable" Display="always" Required="true" Mask="false">5432</Config>
-  <Config Name="Database user" Target="Database__UserID" Default="postgres" Description="PostgreSQL user." Type="Variable" Display="always" Required="true" Mask="false">postgres</Config>
+  <Config Name="Database user" Target="Database__UserID" Default="postgres" Description="PostgreSQL user. It must be allowed to create the database (the default postgres user is), or own a database created beforehand." Type="Variable" Display="always" Required="true" Mask="false">postgres</Config>
   <Config Name="Database password" Target="Database__Password" Default="" Description="PostgreSQL password." Type="Variable" Display="always" Required="true" Mask="true"></Config>
-  <Config Name="Database name" Target="Database__Name" Default="K7" Description="PostgreSQL database name. K7 creates the schema on first start." Type="Variable" Display="always" Required="true" Mask="false">K7</Config>
+  <Config Name="Database name" Target="Database__Name" Default="K7" Description="PostgreSQL database name. K7 creates the database and its tables on first start, and upgrades them on each update." Type="Variable" Display="always" Required="true" Mask="false">K7</Config>
   <Config Name="API key hash secret" Target="Security__ApiKeys__HashSecret" Default="" Description="Long random string used to hash API keys (for example the output of: openssl rand -hex 32). Keep it: changing it invalidates existing API keys." Type="Variable" Display="always" Required="true" Mask="true"></Config>
 
   <Config Name="Setup token" Target="K7_SETUP_TOKEN" Default="" Description="Optional. Token asked by the setup page when you create the administrator. Leave empty to have K7 generate one and print it in the container log (line K7_SETUP_TOKEN=...). Unused once setup is done." Type="Variable" Display="always" Required="false" Mask="true"></Config>
