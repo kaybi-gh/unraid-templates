@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Unraid templates for [K7](https://github.com/kaybi-gh/K7), a self-hosted media server for movies, series and music. Report problems on the [K7 issue tracker](https://github.com/kaybi-gh/K7/issues).</Profile>
+  <Icon>https://raw.githubusercontent.com/kaybi-gh/unraid-templates/main/icon.png</Icon>
+  <WebPage>https://github.com/kaybi-gh/K7</WebPage>
+</CommunityApplications>

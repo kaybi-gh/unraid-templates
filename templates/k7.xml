@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>K7</Name>
+  <Repository>ghcr.io/kaybi-gh/k7:latest</Repository>
+  <Registry>https://github.com/kaybi-gh/K7/pkgs/container/k7</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Icon>https://raw.githubusercontent.com/kaybi-gh/unraid-templates/main/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:7080]/</WebUI>
+  <Overview>K7 is a self-hosted media server for movies, series and music, with built-in discovery, requests and federation. Apps for the web, Android phone and TV, and Windows, plus OpenSubsonic support for third-party music apps.&#xD;
+&#xD;
+K7 needs a PostgreSQL database (for example the official postgres container). Create it first, then fill in the Database fields below.&#xD;
+&#xD;
+On first start, open the WebUI to create the administrator. The setup token is printed in the container log (line K7_SETUP_TOKEN=...).</Overview>
+  <Support>https://github.com/kaybi-gh/K7/issues</Support>
+  <Project>https://github.com/kaybi-gh/K7</Project>
+  <TemplateURL>https://raw.githubusercontent.com/kaybi-gh/unraid-templates/main/templates/k7.xml</TemplateURL>
+  <ReadMe>https://github.com/kaybi-gh/K7/blob/main/docs/admin/install.md</ReadMe>
+  <Category>MediaServer:Video MediaServer:Music</Category>
+  <ExtraSearchTerms>media server movies series tv music streaming jellyfin plex alternative subsonic</ExtraSearchTerms>
+  <Requires>A PostgreSQL database reachable from this container (for example the official postgres container from Apps).</Requires>
+  <License>AGPL-3.0</License>
+  <Screenshot>https://raw.githubusercontent.com/kaybi-gh/K7/main/screenshots/home-desktop.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/kaybi-gh/K7/main/screenshots/movie-detail-desktop.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/kaybi-gh/K7/main/screenshots/series-desktop.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/kaybi-gh/K7/main/screenshots/music-album-desktop.png</Screenshot>
+  <ExtraParams>--security-opt no-new-privileges:true</ExtraParams>
+
+  <Config Name="WebUI" Target="7080" Default="7080" Mode="tcp" Description="HTTP port of the web interface and API." Type="Port" Display="always" Required="true" Mask="false">7080</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/k7" Mode="rw" Description="Server state: config keys, metadata artwork, logs and transcoding cache." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/k7</Config>
+  <Config Name="Media" Target="/media" Default="/mnt/user/media" Mode="ro" Description="Your media share, mounted read-only. Point libraries at folders under /media in the K7 admin." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+
+  <Config Name="Database host" Target="Database__Server" Default="" Description="IP or hostname of your PostgreSQL server (for example your Unraid IP)." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Database port" Target="Database__Port" Default="5432" Description="PostgreSQL port." Type="Variable" Display="always" Required="true" Mask="false">5432</Config>
+  <Config Name="Database user" Target="Database__UserID" Default="postgres" Description="PostgreSQL user." Type="Variable" Display="always" Required="true" Mask="false">postgres</Config>
+  <Config Name="Database password" Target="Database__Password" Default="" Description="PostgreSQL password." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Database name" Target="Database__Name" Default="K7" Description="PostgreSQL database name. K7 creates the schema on first start." Type="Variable" Display="always" Required="true" Mask="false">K7</Config>
+  <Config Name="API key hash secret" Target="Security__ApiKeys__HashSecret" Default="" Description="Long random string used to hash API keys (for example the output of: openssl rand -hex 32). Keep it: changing it invalidates existing API keys." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <Config Name="Base URL" Target="BaseUrl" Default="" Description="Public URL of this instance, for example https://k7.example.com. Required for OIDC sign-in and federation. Leave empty for a local trial." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Force HTTPS" Target="Security__ForceHttps" Default="false" Description="Set to true behind a TLS reverse proxy. Keep false when you open K7 over plain HTTP, or the setup page cannot submit." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Server name" Target="Server__Name" Default="" Description="Optional display name used for federation invitations and link previews." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Database provider" Target="Database__Provider" Default="Postgres" Description="Postgres (recommended). Sqlite works for small trials: then set Database name to /data/k7 and ignore the other database fields." Type="Variable" Display="advanced" Required="true" Mask="false">Postgres</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Description="User ID the server runs as. 99 is nobody on Unraid." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Description="Group ID the server runs as. 100 is users on Unraid." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Config path" Target="Paths__Config" Default="/data/config" Description="Config keys location inside the container. Do not change." Type="Variable" Display="advanced-hide" Required="true" Mask="false">/data/config</Config>
+  <Config Name="Metadata path" Target="Paths__Metadatas" Default="/data/metadatas" Description="Artwork and metadata location inside the container. Do not change." Type="Variable" Display="advanced-hide" Required="true" Mask="false">/data/metadatas</Config>
+  <Config Name="Logs path" Target="Paths__Logs" Default="/data/logs" Description="Logs location inside the container. Do not change." Type="Variable" Display="advanced-hide" Required="true" Mask="false">/data/logs</Config>
+  <Config Name="Transcoding path" Target="Paths__Transcoding" Default="/data/transcoding" Description="Transcoding cache location inside the container. Do not change." Type="Variable" Display="advanced-hide" Required="true" Mask="false">/data/transcoding</Config>
+  <Config Name="Intel/AMD GPU" Target="/dev/dri" Default="" Description="Optional hardware transcoding (VAAPI / Quick Sync): set to /dev/dri. For NVIDIA, add --runtime=nvidia to Extra Parameters and set NVIDIA_VISIBLE_DEVICES and NVIDIA_DRIVER_CAPABILITIES=compute,utility,video." Type="Device" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
