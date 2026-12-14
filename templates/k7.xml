@@ -12,7 +12,7 @@
 &#xD;
 K7 needs a PostgreSQL database (for example the official postgres container). Create it first, then fill in the Database fields below.&#xD;
 &#xD;
-On first start, open the WebUI to create the administrator. The setup token is printed in the container log (line K7_SETUP_TOKEN=...).</Overview>
+On first start, open the WebUI to create the administrator. The setup token is the one you set in the Setup token field, or else the one printed in the container log (line K7_SETUP_TOKEN=...).</Overview>
   <Support>https://github.com/kaybi-gh/K7/issues</Support>
   <Project>https://github.com/kaybi-gh/K7</Project>
   <TemplateURL>https://raw.githubusercontent.com/kaybi-gh/unraid-templates/main/templates/k7.xml</TemplateURL>
@@ -38,6 +38,7 @@ On first start, open the WebUI to create the administrator. The setup token is p
   <Config Name="Database name" Target="Database__Name" Default="K7" Description="PostgreSQL database name. K7 creates the schema on first start." Type="Variable" Display="always" Required="true" Mask="false">K7</Config>
   <Config Name="API key hash secret" Target="Security__ApiKeys__HashSecret" Default="" Description="Long random string used to hash API keys (for example the output of: openssl rand -hex 32). Keep it: changing it invalidates existing API keys." Type="Variable" Display="always" Required="true" Mask="true"></Config>
 
+  <Config Name="Setup token" Target="K7_SETUP_TOKEN" Default="" Description="Optional. Token asked by the setup page when you create the administrator. Leave empty to have K7 generate one and print it in the container log (line K7_SETUP_TOKEN=...). Unused once setup is done." Type="Variable" Display="always" Required="false" Mask="true"></Config>
   <Config Name="Base URL" Target="BaseUrl" Default="" Description="Public URL of this instance, for example https://k7.example.com. Required for OIDC sign-in and federation. Leave empty for a local trial." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Force HTTPS" Target="Security__ForceHttps" Default="false" Description="Set to true behind a TLS reverse proxy. Keep false when you open K7 over plain HTTP, or the setup page cannot submit." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="Server name" Target="Server__Name" Default="" Description="Optional display name used for federation invitations and link previews." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
